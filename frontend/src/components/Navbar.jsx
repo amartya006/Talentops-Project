@@ -25,7 +25,10 @@ const Navbar = () => {
             {user.role === "candidate" && (
               <>
                 <Link to="/candidate">Candidate Area</Link>
+
                 <Link to="/candidate/profile">Profile</Link>
+
+                <Link to="/candidate/applications">My Applications</Link>
               </>
             )}
 
@@ -36,6 +39,8 @@ const Navbar = () => {
                 <Link to="/recruiter/profile">Profile</Link>
 
                 <Link to="/recruiter/jobs">Manage Jobs</Link>
+
+                <Link to="/recruiter/applications">Applications</Link>
               </>
             )}
 

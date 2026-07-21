@@ -134,6 +134,13 @@ const RecruiterJobs = () => {
 
                 <Link
                   className="secondary-link"
+                  to={`/recruiter/jobs/${job._id}/applicants`}
+                >
+                  Applicants ({job.totalApplications})
+                </Link>
+
+                <Link
+                  className="secondary-link"
                   to={`/recruiter/jobs/${job._id}/edit`}
                 >
                   Edit

@@ -21,6 +21,11 @@ import JobDetails from "./pages/JobDetails";
 import Jobs from "./pages/Jobs";
 import RecruiterJobs from "./pages/RecruiterJobs";
 
+import ApplicationDetails from "./pages/ApplicationDetails";
+import JobApplicants from "./pages/JobApplicants";
+import MyApplications from "./pages/MyApplications";
+import RecruiterApplications from "./pages/RecruiterApplications";
+
 const App = () => {
   return (
     <>
@@ -123,6 +128,42 @@ const App = () => {
           element={
             <RoleRoute allowedRoles={["recruiter"]}>
               <EditJob />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/candidate/applications"
+          element={
+            <RoleRoute allowedRoles={["candidate"]}>
+              <MyApplications />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/recruiter/applications"
+          element={
+            <RoleRoute allowedRoles={["recruiter"]}>
+              <RecruiterApplications />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/recruiter/jobs/:jobId/applicants"
+          element={
+            <RoleRoute allowedRoles={["recruiter"]}>
+              <JobApplicants />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/applications/:id"
+          element={
+            <RoleRoute allowedRoles={["candidate", "recruiter", "admin"]}>
+              <ApplicationDetails />
             </RoleRoute>
           }
         />

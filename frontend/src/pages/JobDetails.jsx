@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 
 import api from "../api/axios";
+import ApplyJobModal from "../components/ApplyJobModal";
+import { useAuth } from "../context/AuthContext";
 
 const formatDate = (dateValue) => {
   return new Intl.DateTimeFormat("en-IN", {
@@ -19,9 +21,16 @@ const formatSalary = (salary) => {
 
 const JobDetails = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
 
   const [job, setJob] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  const [showApplyModal, setShowApplyModal] = useState(false);
+
+  const [applicationSubmitted, setApplicationSubmitted] = useState(false);
 
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -43,11 +52,29 @@ const JobDetails = () => {
     fetchJob();
   }, [id]);
 
+  const handleApplyClick = () => {
+    if (!user) {
+      navigate("/login", {
+        state: {
+          from: location.pathname,
+        },
+      });
+
+      return;
+    }
+
+    if (user.role !== "candidate") {
+      return;
+    }
+
+    setShowApplyModal(true);
+  };
+
   if (loading) {
     return <p className="page-message">Loading job details...</p>;
   }
 
-  if (errorMessage) {
+  if (errorMessage || !job) {
     return (
       <main className="page-message">
         <h1>Job unavailable</h1>
@@ -99,6 +126,7 @@ const JobDetails = () => {
 
         <section>
           <h2>Responsibilities</h2>
+
           <ul>
             {job.responsibilities?.map((responsibility) => (
               <li key={responsibility}>{responsibility}</li>
@@ -108,6 +136,7 @@ const JobDetails = () => {
 
         <section>
           <h2>Requirements</h2>
+
           <ul>
             {job.requirements?.map((requirement) => (
               <li key={requirement}>{requirement}</li>
@@ -132,22 +161,31 @@ const JobDetails = () => {
             {job.company?.companyDescription ||
               "Company description not available."}
           </p>
-
-          {job.company?.companyWebsite && (
-            <a
-              href={job.company.companyWebsite}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Visit company website
-            </a>
-          )}
         </section>
 
-        <button className="primary-button" type="button" disabled>
-          Apply for job — available on Day 4
-        </button>
+        {!user || user.role === "candidate" ? (
+          <button
+            className="primary-button"
+            type="button"
+            disabled={applicationSubmitted}
+            onClick={handleApplyClick}
+          >
+            {applicationSubmitted
+              ? "Application submitted"
+              : "Apply for this job"}
+          </button>
+        ) : (
+          <p>Only Candidate accounts can apply for jobs.</p>
+        )}
       </section>
+
+      {showApplyModal && (
+        <ApplyJobModal
+          job={job}
+          onClose={() => setShowApplyModal(false)}
+          onApplied={() => setApplicationSubmitted(true)}
+        />
+      )}
     </main>
   );
 };
