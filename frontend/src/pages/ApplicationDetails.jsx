@@ -164,6 +164,20 @@ const ApplicationDetails = () => {
           <ApplicationTimeline statusHistory={application.statusHistory} />
         </section>
 
+        {user.role === "recruiter" &&
+          !["Selected", "Rejected", "Withdrawn"].includes(
+            application.status,
+          ) && (
+            <section>
+              <Link
+                className="primary-link"
+                to={`/recruiter/applications/${application._id}/schedule-interview`}
+              >
+                Schedule Interview
+              </Link>
+            </section>
+          )}
+
         {errorMessage && <p className="error-message">{errorMessage}</p>}
 
         {successMessage && <p className="success-message">{successMessage}</p>}

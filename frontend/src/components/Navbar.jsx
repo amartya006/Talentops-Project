@@ -29,6 +29,8 @@ const Navbar = () => {
                 <Link to="/candidate/profile">Profile</Link>
 
                 <Link to="/candidate/applications">My Applications</Link>
+
+                <Link to="/candidate/interviews">My Interviews</Link>
               </>
             )}
 
@@ -41,6 +43,8 @@ const Navbar = () => {
                 <Link to="/recruiter/jobs">Manage Jobs</Link>
 
                 <Link to="/recruiter/applications">Applications</Link>
+
+                <Link to="/recruiter/interviews">Interviews</Link>
               </>
             )}
 

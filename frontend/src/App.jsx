@@ -26,6 +26,12 @@ import JobApplicants from "./pages/JobApplicants";
 import MyApplications from "./pages/MyApplications";
 import RecruiterApplications from "./pages/RecruiterApplications";
 
+import CandidateInterviews from "./pages/CandidateInterviews";
+import InterviewDetails from "./pages/InterviewDetails";
+import InterviewFeedback from "./pages/InterviewFeedback";
+import RecruiterInterviews from "./pages/RecruiterInterviews";
+import ScheduleInterview from "./pages/ScheduleInterview";
+
 const App = () => {
   return (
     <>
@@ -164,6 +170,60 @@ const App = () => {
           element={
             <RoleRoute allowedRoles={["candidate", "recruiter", "admin"]}>
               <ApplicationDetails />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/candidate/interviews"
+          element={
+            <RoleRoute allowedRoles={["candidate"]}>
+              <CandidateInterviews />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/recruiter/interviews"
+          element={
+            <RoleRoute allowedRoles={["recruiter"]}>
+              <RecruiterInterviews />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/recruiter/applications/:applicationId/schedule-interview"
+          element={
+            <RoleRoute allowedRoles={["recruiter"]}>
+              <ScheduleInterview />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/recruiter/interviews/:id/edit"
+          element={
+            <RoleRoute allowedRoles={["recruiter"]}>
+              <ScheduleInterview />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/recruiter/interviews/:id/feedback"
+          element={
+            <RoleRoute allowedRoles={["recruiter"]}>
+              <InterviewFeedback />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/interviews/:id"
+          element={
+            <RoleRoute allowedRoles={["candidate", "recruiter", "admin"]}>
+              <InterviewDetails />
             </RoleRoute>
           }
         />
