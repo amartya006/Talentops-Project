@@ -16,6 +16,9 @@ import applicationRoutes from "./routes/applicationRoutes.js";
 
 import interviewRoutes from "./routes/interviewRoutes.js";
 
+import dashboardRoutes from "./routes/dashboardRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+
 dotenv.config();
 
 const app = express();
@@ -47,6 +50,8 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/applications", applicationRoutes);
 app.use("/api/interviews", interviewRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

@@ -32,6 +32,8 @@ import InterviewFeedback from "./pages/InterviewFeedback";
 import RecruiterInterviews from "./pages/RecruiterInterviews";
 import ScheduleInterview from "./pages/ScheduleInterview";
 
+import Notifications from "./pages/Notifications";
+
 const App = () => {
   return (
     <>
@@ -225,6 +227,33 @@ const App = () => {
             <RoleRoute allowedRoles={["candidate", "recruiter", "admin"]}>
               <InterviewDetails />
             </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/candidate"
+          element={
+            <RoleRoute allowedRoles={["candidate"]}>
+              <CandidateDashboard />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/recruiter"
+          element={
+            <RoleRoute allowedRoles={["recruiter"]}>
+              <RecruiterDashboard />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/notifications"
+          element={
+            <ProtectedRoute>
+              <Notifications />
+            </ProtectedRoute>
           }
         />
       </Routes>

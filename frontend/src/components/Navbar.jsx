@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router";
+import NotificationDropdown from "./NotificationDropdown";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -55,6 +56,8 @@ const Navbar = () => {
             <span className="user-label">
               {user.name} ({user.role})
             </span>
+
+            {user && <NotificationDropdown />}
 
             <button
               className="link-button"

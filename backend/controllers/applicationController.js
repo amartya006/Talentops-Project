@@ -7,6 +7,7 @@ import Application from "../models/Application.js";
 import CandidateProfile from "../models/CandidateProfile.js";
 import Job from "../models/Job.js";
 import { resumeUploadDirectory } from "../middleware/uploadMiddleware.js";
+import { createNotification } from "../services/notificationService.js";
 
 const currentFilePath = fileURLToPath(import.meta.url);
 const currentDirectory = path.dirname(currentFilePath);
@@ -300,6 +301,23 @@ export const applyToJob = async (req, res) => {
 
     await populateApplication(createdApplication);
 
+    await createNotification({
+      recipient: job.recruiter,
+      sender: req.user._id,
+
+      type: "APPLICATION_SUBMITTED",
+
+      title: "New job application",
+
+      message: `${req.user.name || "A candidate"} applied for ${job.title}.`,
+
+      relatedJob: job._id,
+
+      relatedApplication: createdApplication._id,
+
+      actionUrl: `/applications/${createdApplication._id}`,
+    });
+
     return res.status(201).json({
       success: true,
       message: "Application submitted successfully",
@@ -468,6 +486,25 @@ export const withdrawApplication = async (req, res) => {
 
     await application.save();
     await populateApplication(application);
+
+    await createNotification({
+      recipient: application.recruiter,
+      sender: req.user._id,
+
+      type: "APPLICATION_WITHDRAWN",
+
+      title: "Application withdrawn",
+
+      message: `${
+        req.user.name || "A candidate"
+      } withdrew their application for ${application.job?.title || "a job"}.`,
+
+      relatedJob: application.job?._id || application.job,
+
+      relatedApplication: application._id,
+
+      actionUrl: `/applications/${application._id}`,
+    });
 
     return res.status(200).json({
       success: true,
@@ -666,6 +703,26 @@ export const updateApplicationStatus = async (req, res) => {
 
     await application.save();
     await populateApplication(application);
+
+    await createNotification({
+      recipient: application.candidate?._id || application.candidate,
+
+      sender: req.user._id,
+
+      type: "APPLICATION_STATUS_UPDATED",
+
+      title: "Application status updated",
+
+      message: `Your application for ${
+        application.job?.title || "the job"
+      } was moved to ${status}.`,
+
+      relatedJob: application.job?._id || application.job,
+
+      relatedApplication: application._id,
+
+      actionUrl: `/applications/${application._id}`,
+    });
 
     return res.status(200).json({
       success: true,

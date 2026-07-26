@@ -1,4 +1,5 @@
 import Application from "../models/Application.js";
+import { createNotification } from "../services/notificationService.js";
 import Interview, {
   interviewStatuses,
   interviewTypes,
@@ -264,6 +265,28 @@ export const scheduleInterview = async (req, res) => {
 
     await populateInterview(interview);
 
+    await createNotification({
+      recipient: interview.candidate?._id || interview.candidate,
+
+      sender: req.user._id,
+
+      type: "INTERVIEW_SCHEDULED",
+
+      title: "Interview scheduled",
+
+      message: `${interview.roundName} has been scheduled for ${
+        interview.job?.title || "your application"
+      }.`,
+
+      relatedJob: interview.job?._id || interview.job,
+
+      relatedApplication: interview.application?._id || interview.application,
+
+      relatedInterview: interview._id,
+
+      actionUrl: `/interviews/${interview._id}`,
+    });
+
     return res.status(201).json({
       success: true,
       message: "Interview scheduled successfully",
@@ -508,6 +531,28 @@ export const updateInterview = async (req, res) => {
     await interview.save();
     await populateInterview(interview);
 
+    if (wasRescheduled) {
+      await createNotification({
+        recipient: interview.candidate?._id || interview.candidate,
+
+        sender: req.user._id,
+
+        type: "INTERVIEW_RESCHEDULED",
+
+        title: "Interview rescheduled",
+
+        message: `${interview.roundName} has been rescheduled.`,
+
+        relatedJob: interview.job?._id || interview.job,
+
+        relatedApplication: interview.application?._id || interview.application,
+
+        relatedInterview: interview._id,
+
+        actionUrl: `/interviews/${interview._id}`,
+      });
+    }
+
     return res.status(200).json({
       success: true,
       message: wasRescheduled
@@ -579,6 +624,26 @@ export const updateInterviewStatus = async (req, res) => {
 
     await interview.save();
     await populateInterview(interview);
+
+    await createNotification({
+      recipient: interview.candidate?._id || interview.candidate,
+
+      sender: req.user._id,
+
+      type: "INTERVIEW_STATUS_UPDATED",
+
+      title: "Interview status updated",
+
+      message: `${interview.roundName} was marked as ${status}.`,
+
+      relatedJob: interview.job?._id || interview.job,
+
+      relatedApplication: interview.application?._id || interview.application,
+
+      relatedInterview: interview._id,
+
+      actionUrl: `/interviews/${interview._id}`,
+    });
 
     return res.status(200).json({
       success: true,
