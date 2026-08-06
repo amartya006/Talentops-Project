@@ -36,12 +36,26 @@ export const protect = async (req, res, next) => {
       });
     }
 
-    if (!user.isActive) {
-      return res.status(403).json({
+    if (user.isDeleted === true) {
+      return res.status(401).json({
         success: false,
-        message: "Your account has been deactivated",
+        message: "This account no longer exists",
       });
     }
+
+    if (user.isActive === false) {
+      return res.status(403).json({
+        success: false,
+        message: "Your account has been disabled. Contact the administrator.",
+      });
+    }
+
+    // if (!user.isActive) {
+    //   return res.status(403).json({
+    //     success: false,
+    //     message: "Your account has been deactivated",
+    //   });
+    // }
 
     req.user = user;
 

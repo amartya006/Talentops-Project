@@ -49,7 +49,15 @@ const Navbar = () => {
               </>
             )}
 
-            {user.role === "admin" && <Link to="/admin">Admin Area</Link>}
+            {user?.role === "admin" && (
+              <>
+                <Link to="/admin">Admin Dashboard</Link>
+
+                <Link to="/admin/users">Manage Users</Link>
+
+                <Link to="/admin/jobs">Moderate Jobs</Link>
+              </>
+            )}
 
             <Link to="/jobs">Jobs</Link>
 

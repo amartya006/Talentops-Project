@@ -4,7 +4,6 @@ import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import RoleRoute from "./components/RoleRoute";
 
-import AdminDashboard from "./pages/AdminDashboard";
 import CandidateDashboard from "./pages/CandidateDashboard";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
@@ -33,6 +32,12 @@ import RecruiterInterviews from "./pages/RecruiterInterviews";
 import ScheduleInterview from "./pages/ScheduleInterview";
 
 import Notifications from "./pages/Notifications";
+
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminJobs from "./pages/AdminJobs";
+import AdminUserDetails from "./pages/AdminUserDetails";
+import AdminUsers from "./pages/AdminUsers";
+import NotFound from "./pages/NotFound";
 
 const App = () => {
   return (
@@ -256,6 +261,43 @@ const App = () => {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/admin"
+          element={
+            <RoleRoute allowedRoles={["admin"]}>
+              <AdminDashboard />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/admin/users"
+          element={
+            <RoleRoute allowedRoles={["admin"]}>
+              <AdminUsers />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/admin/users/:id"
+          element={
+            <RoleRoute allowedRoles={["admin"]}>
+              <AdminUserDetails />
+            </RoleRoute>
+          }
+        />
+
+        <Route
+          path="/admin/jobs"
+          element={
+            <RoleRoute allowedRoles={["admin"]}>
+              <AdminJobs />
+            </RoleRoute>
+          }
+        />
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );

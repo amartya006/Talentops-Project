@@ -87,6 +87,8 @@ const RecruiterDashboard = () => {
 
         <StatCard title="Open Jobs" value={stats.openJobs} />
 
+        <StatCard title="Expired Jobs" value={stats.expiredJobs} />
+
         <StatCard title="Applications" value={stats.totalApplications} />
 
         <StatCard title="Under Review" value={stats.underReview} />

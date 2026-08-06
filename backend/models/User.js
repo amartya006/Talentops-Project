@@ -50,12 +50,30 @@ const userSchema = new mongoose.Schema(
     isActive: {
       type: Boolean,
       default: true,
+      index: true,
+    },
+
+    isDeleted: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
+
+    deletedAt: {
+      type: Date,
+      default: null,
     },
   },
   {
     timestamps: true,
   },
 );
+
+userSchema.index({
+  role: 1,
+  isActive: 1,
+  createdAt: -1,
+});
 
 /**
  * Hashes the password before storing a new or modified password.

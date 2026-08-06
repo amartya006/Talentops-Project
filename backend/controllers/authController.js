@@ -133,12 +133,26 @@ export const login = async (req, res) => {
       });
     }
 
-    if (!user.isActive) {
+    if (user.isDeleted === true) {
       return res.status(403).json({
         success: false,
-        message: "Your account has been deactivated",
+        message: "This account no longer exists",
       });
     }
+
+    if (user.isActive === false) {
+      return res.status(403).json({
+        success: false,
+        message: "Your account has been disabled. Contact the administrator.",
+      });
+    }
+
+    // if (!user.isActive) {
+    //   return res.status(403).json({
+    //     success: false,
+    //     message: "Your account has been deactivated",
+    //   });
+    // }
 
     const passwordMatches = await user.comparePassword(password);
 
