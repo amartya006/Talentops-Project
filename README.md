@@ -462,10 +462,7 @@ Authentication cookie configuration should use:
 const getCookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite:
-    process.env.NODE_ENV === "production"
-      ? "none"
-      : "lax",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
 });
 ```
 
@@ -560,7 +557,6 @@ The project has been manually verified for:
 - Uploaded resumes are stored using the current file-storage implementation
 - Email and SMS notifications are not implemented
 - Automated unit and integration test coverage is not yet included
-- Demo data and exported Postman collection are not yet included
 - Deployment configuration depends on the selected hosting providers
 
 ## Future Improvements
@@ -604,10 +600,6 @@ Users and Jobs can be hidden from normal application flows without permanently r
 ### Ownership checks
 
 Recruiters can operate only on their own Jobs, Applications, and Interviews, even after passing role-based middleware.
-
-## Resume Summary
-
-> Built TalentOps, a MERN-based job application and interview management platform supporting Candidate, Recruiter, and Admin workflows with JWT HTTP-only cookie authentication, role-based access control, ownership validation, resume snapshots, multi-round Interviews, notifications, analytics dashboards, pagination, account moderation, and soft deletion.
 
 ## License
 
