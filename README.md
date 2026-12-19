@@ -374,7 +374,7 @@ Install:
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/amartya006/Talentops-Project.git
 cd TalentOps
 ```
 
@@ -502,24 +502,6 @@ npm run build
 ```
 
 The generated output will be available in the frontend `dist` directory.
-
-## Screenshots
-
-Screenshots will be added later.
-
-Recommended screenshots:
-
-- Jobs page
-- Candidate profile
-- Candidate dashboard
-- Recruiter dashboard
-- Job creation page
-- Application-management page
-- Interview scheduling page
-- Notification dropdown
-- Admin dashboard
-- Admin User management
-- Admin Job moderation
 
 ## Testing Checklist
 
